@@ -15,6 +15,7 @@ namespace Assignment01
         public void LCT01_SyntaxArray()
         {
             throw new System.NotImplementedException();
+            //asdas
         }
 
         public void LCT02_ArrayInitialize()
