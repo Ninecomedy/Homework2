@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -318,7 +318,7 @@ Mark VII";
         }
 
         [Category("Assignment")]
-        [TestCase(new string[] { " «— ¥’§√—∫", "§ÿ≥‡ªÁπÕ¬Ë“ß‰√∫È“ß", "¡’Õ–‰√„ÀÈ™Ë«¬‰À¡" }, 0, TestName = "AS08_RandomPickingDialogue_ThaiDialogues", Description = "Random dialogue selection with Thai text using seed 42")]
+        [TestCase(new string[] { "√ä√á√ë√ä¬¥√ï¬§√É√ë¬∫", "¬§√ò¬≥√†¬ª√ß¬π√ç√Ç√®√í¬ß√§√É¬∫√©√í¬ß", "√Å√ï√ç√ê√§√É√£√ã√©¬™√®√á√Ç√§√ã√Å" }, 0, TestName = "AS08_RandomPickingDialogue_ThaiDialogues", Description = "Random dialogue selection with Thai text using seed 42")]
         [TestCase(new string[] { "Hello there!", "How are you?", "What can I do for you?" }, 0, TestName = "AS08_RandomPickingDialogue_EnglishDialogues", Description = "Random dialogue selection with English text")]
         [TestCase(new string[] { "Welcome!" }, 0, TestName = "AS08_RandomPickingDialogue_SingleDialogue", Description = "Random dialogue selection with only 1 dialogue")]
         [TestCase(new string[] { "Good morning", "Good afternoon", "Good evening", "Good night", "See you later" }, 0, TestName = "AS08_RandomPickingDialogue_FiveDialogues", Description = "Random dialogue selection with 5 dialogues using seed 1")]
@@ -348,22 +348,19 @@ Mark VII";
         }
 
         [Category("Assignment")]
-        [TestCase(0, "º≈√«¡¢Õß n ®“° 0 ∂÷ß ${n} §◊Õ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Zero", Description = "Summation from 0 to 0")]
-        [TestCase(1, "º≈√«¡¢Õß n ®“° 0 ∂÷ß ${n} §◊Õ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_One", Description = "Summation from 0 to 1")]
-        [TestCase(5, "º≈√«¡¢Õß n ®“° 0 ∂÷ß ${n} §◊Õ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Five", Description = "Summation from 0 to 5 should be 15")]
-        [TestCase(10, "º≈√«¡¢Õß n ®“° 0 ∂÷ß ${n} §◊Õ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Ten", Description = "Summation from 0 to 10 should be 55")]
-        [TestCase(100, "º≈√«¡¢Õß n ®“° 0 ∂÷ß ${n} §◊Õ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Hundred", Description = "Summation from 0 to 100 should be 5050")]
+        [TestCase(0, "‡∏ú‡∏•‡∏£‡∏ß‡∏°‡∏Ç‡∏≠‡∏á n ‡∏à‡∏≤‡∏Å 0 ‡∏ñ‡∏∂‡∏á ${n} ‡∏Ñ‡∏∑‡∏≠ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Zero")]
+        [TestCase(1, "‡∏ú‡∏•‡∏£‡∏ß‡∏°‡∏Ç‡∏≠‡∏á n ‡∏à‡∏≤‡∏Å 0 ‡∏ñ‡∏∂‡∏á ${n} ‡∏Ñ‡∏∑‡∏≠ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_One")]
+        [TestCase(5, "‡∏ú‡∏•‡∏£‡∏ß‡∏°‡∏Ç‡∏≠‡∏á n ‡∏à‡∏≤‡∏Å 0 ‡∏ñ‡∏∂‡∏á ${n} ‡∏Ñ‡∏∑‡∏≠ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Five")]
+        [TestCase(10, "‡∏ú‡∏•‡∏£‡∏ß‡∏°‡∏Ç‡∏≠‡∏á n ‡∏à‡∏≤‡∏Å 0 ‡∏ñ‡∏∂‡∏á ${n} ‡∏Ñ‡∏∑‡∏≠ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Ten")]
+        [TestCase(100, "‡∏ú‡∏•‡∏£‡∏ß‡∏°‡∏Ç‡∏≠‡∏á n ‡∏à‡∏≤‡∏Å 0 ‡∏ñ‡∏∂‡∏á ${n} ‡∏Ñ‡∏∑‡∏≠ ${sum}", TestName = "AS10_FindSummationFromOneToNUsingWhileLoop_Hundred")]
         public void Test_AS10_FindSummationFromOneToNUsingWhileLoop_AllCases(int n, string expectedTemplate)
         {
-            // Calculate expected sum: sum = 0 + 1 + 2 + ... + n = n*(n+1)/2
             int expectedSum = n * (n + 1) / 2;
-            string expected = $"º≈√«¡¢Õß n ®“° 0 ∂÷ß {n} §◊Õ {expectedSum}";
+            string expected = $"‡∏ú‡∏•‡∏£‡∏ß‡∏°‡∏Ç‡∏≠‡∏á n ‡∏à‡∏≤‡∏Å 0 ‡∏ñ‡∏∂‡∏á {n} ‡∏Ñ‡∏∑‡∏≠ {expectedSum}";
 
-            // Act
             assignment.AS10_FindSummationFromZeroToNUsingWhileLoop(n);
             string output = AssignmentDebugConsole.GetOutput();
 
-            // Assert
             TestUtils.AssertMultilineEqual(expected, output);
         }
 

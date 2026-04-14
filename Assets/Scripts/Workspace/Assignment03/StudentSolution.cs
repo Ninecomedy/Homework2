@@ -1,61 +1,67 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using AssignmentSystem.Services;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine;
 using Debug = AssignmentSystem.Services.AssignmentDebugConsole;
 
 namespace Assignment03
 {
-    public class StudentSolution : IAssignment
+    public class StudentSolution : MonoBehaviour, IAssignment
     {
         #region Lecture
 
         public void LCT01_SyntaxLinkedList()
         {
+            // 1. สร้าง LinkedList ของประเภท string
             LinkedList<string> linkedList = new LinkedList<string>();
 
+            // 2. เพิ่มข้อมูลที่ท้ายของ LinkedList
             linkedList.AddLast("Node 1");
             linkedList.AddLast("Node 2");
+
+            // 3. เพิ่มข้อมูลที่ต้นของ LinkedList
             linkedList.AddFirst("Node 0");
 
+            // 4. แสดงเนื้อหาใน LinkedList
             LCT01_PrintLinkedList(linkedList);
 
+            // 5. เช้าถึงข้อมูลใน LinkedList
             LinkedListNode<string> firstNode = linkedList.First;
-            Debug.Log(firstNode.Value);
-
+            Debug.Log("first", firstNode.Value);
             LinkedListNode<string> lastNode = linkedList.Last;
-            Debug.Log(lastNode.Value);
-
+            Debug.Log("last", lastNode.Value);
             LinkedListNode<string> node1 = linkedList.Find("Node 1");
             Debug.Log(node1.Previous.Value);
             Debug.Log(node1.Next.Value);
-
             if (firstNode.Previous == null)
             {
                 Debug.Log("firstNode.Previous is null");
             }
-
             if (lastNode.Next == null)
             {
                 Debug.Log("lastNode.Next is null");
             }
 
+            // 6. add node ก่อน หรือ หลัง node ที่กำหนด
             linkedList.AddAfter(node1, "Node 1.5");
             linkedList.AddBefore(node1, "Node 0.5");
-
             LCT01_PrintLinkedList(linkedList);
 
+            // 6. ลบ Node แรก
             linkedList.RemoveFirst();
             LCT01_PrintLinkedList(linkedList);
 
+            // 7. ลบ Node ตามค่าที่กำหนด
             linkedList.Remove("Node 2");
             LCT01_PrintLinkedList(linkedList);
         }
 
         private void LCT01_PrintLinkedList(LinkedList<string> linkedList)
         {
-            Debug.Log("LinkedList...");
+            Debug.Log("LinkedList ...");
             foreach (var node in linkedList)
             {
                 Debug.Log(node);
@@ -64,8 +70,9 @@ namespace Assignment03
 
         public void LCT02_SyntaxHashTable()
         {
-            Hashtable hashtable = new Hashtable();
 
+            Hashtable hashtable = new Hashtable();
+            //Key Value
             hashtable.Add(1, "Apple");
             hashtable.Add(2, "Banana");
             hashtable.Add("bad-fruit", "Rotten Tomato");
@@ -94,7 +101,6 @@ namespace Assignment03
             hashtable.Remove(keyToRemove);
             LCT02_PrintHashTable(hashtable);
         }
-
         public void LCT02_PrintHashTable(Hashtable hashtable)
         {
             Debug.Log("table ...");
@@ -106,13 +112,46 @@ namespace Assignment03
 
         public void LCT03_SyntaxDictionary()
         {
-            Dictionary<string, int> dict = new Dictionary<string, int>();
-            dict["apple"] = 1;
-            dict["banana"] = 2;
+            Dictionary<int, string> dict = new Dictionary<int, string>();
 
-            foreach (var kv in dict)
+            dict.Add(1, "Apple");
+            dict.Add(2, "Banana");
+            dict[3] = "Cherry";
+
+            LCT03_PrintDictionary(dict);
+
+            int keyToCheck = 1;
+            bool hasKey = dict.ContainsKey(keyToCheck);
+
+            Debug.Log($"has key {keyToCheck} : {hasKey}");
+
+            if (hasKey)
             {
-                Debug.Log($"{kv.Key}:{kv.Value}");
+                string value = dict[keyToCheck];
+                Debug.Log($"value of key {keyToCheck} : {value}");
+            }
+
+            Debug.Log("All keys in dictionary:");
+            foreach (int key in dict.Keys)
+            {
+                Debug.Log(key);
+            }
+
+            int keyToRemove = 1;
+            dict.Remove(keyToRemove);
+
+            LCT03_PrintDictionary(dict);
+
+            dict.Clear();
+        }
+
+        private void LCT03_PrintDictionary(Dictionary<int, string> dict)
+        {
+            Debug.Log($"Dictionary has {dict.Count} keys");
+
+            foreach (KeyValuePair<int, string> kvp in dict)
+            {
+                Debug.Log($"Key: {kvp.Key}, Value: {kvp.Value}");
             }
         }
 
@@ -122,51 +161,49 @@ namespace Assignment03
 
         public void AS01_CountWords(string[] words)
         {
-            Dictionary<string, int> dict = new Dictionary<string, int>();
+            Dictionary<string, int> dict = new();
 
-            foreach (var w in words)
+            foreach (string word in words)
             {
-                if (dict.ContainsKey(w))
-                    dict[w]++;
+                if (dict.ContainsKey(word))
+                    dict[word]++;
                 else
-                    dict[w] = 1;
+                    dict[word] = 1;
             }
 
-            foreach (var kv in dict)
+            foreach (var kvp in dict)
             {
-                Debug.Log($"word: '{kv.Key}' count: {kv.Value}");
+                Debug.Log($"word: '{kvp.Key}' count: {kvp.Value}");
             }
         }
 
         public void AS02_CountNumber(int[] numbers)
         {
-            Dictionary<int, int> dict = new Dictionary<int, int>();
+            Dictionary<int, int> dict = new();
 
-            foreach (var n in numbers)
+            foreach (int num in numbers)
             {
-                if (dict.ContainsKey(n))
-                    dict[n]++;
+                if (dict.ContainsKey(num))
+                    dict[num]++;
                 else
-                    dict[n] = 1;
+                    dict[num] = 1;
             }
 
-            foreach (var kv in dict)
+            foreach (var kvp in dict)
             {
-                Debug.Log($"number: {kv.Key} count: {kv.Value}");
+                Debug.Log($"number: {kvp.Key} count: {kvp.Value}");
             }
         }
 
         public void AS03_CheckValidBrackets(string input)
         {
-            Stack<char> stack = new Stack<char>();
+            Stack<char> stack = new();
 
             foreach (char c in input)
             {
-                if (c == '(' || c == '{' || c == '[')
-                {
+                if (c == '(' || c == '[' || c == '{')
                     stack.Push(c);
-                }
-                else if (c == ')' || c == '}' || c == ']')
+                else if (c == ')' || c == ']' || c == '}')
                 {
                     if (stack.Count == 0)
                     {
@@ -174,11 +211,11 @@ namespace Assignment03
                         return;
                     }
 
-                    char top = stack.Pop();
+                    char open = stack.Pop();
 
-                    if ((c == ')' && top != '(') ||
-                        (c == '}' && top != '{') ||
-                        (c == ']' && top != '['))
+                    if ((c == ')' && open != '(') ||
+                        (c == ']' && open != '[') ||
+                        (c == '}' && open != '{'))
                     {
                         Debug.Log("Invalid");
                         return;
@@ -191,13 +228,13 @@ namespace Assignment03
 
         public void AS04_PrintReverseLinkedList(LinkedList<int> list)
         {
-            if (list == null || list.Count == 0)
+            if (list.Count == 0)
             {
                 Debug.Log("List is empty");
                 return;
             }
 
-            var node = list.Last;
+            LinkedListNode<int> node = list.Last;
             while (node != null)
             {
                 Debug.Log(node.Value);
@@ -207,71 +244,52 @@ namespace Assignment03
 
         public void AS05_FindMiddleElement(LinkedList<string> list)
         {
-            if (list == null || list.Count == 0)
+            if (list.Count == 0)
             {
                 Debug.Log("List is empty");
                 return;
             }
 
-            var slow = list.First;
-            var fast = list.First;
+            int midIndex = list.Count / 2;
+            LinkedListNode<string> node = list.First;
 
-            while (fast != null && fast.Next != null)
-            {
-                slow = slow.Next;
-                fast = fast.Next.Next;
-            }
+            for (int i = 0; i < midIndex; i++)
+                node = node.Next;
 
-            Debug.Log(slow.Value);
+            Debug.Log(node.Value);
         }
 
         public void AS06_MergeDictionaries(Dictionary<string, int> dict1, Dictionary<string, int> dict2)
         {
-            Dictionary<string, int> result = new Dictionary<string, int>();
+            Dictionary<string, int> result = new(dict1);
 
-            foreach (var kv in dict1)
+            foreach (var kvp in dict2)
             {
-                result[kv.Key] = kv.Value;
-            }
-
-            foreach (var kv in dict2)
-            {
-                if (result.ContainsKey(kv.Key))
-                    result[kv.Key] += kv.Value;
+                if (result.ContainsKey(kvp.Key))
+                    result[kvp.Key] += kvp.Value;
                 else
-                    result[kv.Key] = kv.Value;
+                    result[kvp.Key] = kvp.Value;
             }
 
-            foreach (var kv in result)
+            foreach (var kvp in result)
             {
-                Debug.Log($"Key: {kv.Key}, Value: {kv.Value}");
+                Debug.Log($"key: {kvp.Key}, value: {kvp.Value}");
             }
         }
 
         public void AS07_RemoveDuplicatesFromLinkedList(LinkedList<int> list)
         {
-            HashSet<int> set = new HashSet<int>();
-            var node = list.First;
+            HashSet<int> seen = new();
+            LinkedListNode<int> node = list.First;
 
             while (node != null)
             {
-                var next = node.Next;
-
-                if (set.Contains(node.Value))
+                if (!seen.Contains(node.Value))
                 {
-                    list.Remove(node);
+                    seen.Add(node.Value);
+                    Debug.Log(node.Value);
                 }
-                else
-                {
-                    set.Add(node.Value);
-                }
-
-                node = next;
-            }
-
-            foreach (var n in list)
-            {
-                Debug.Log(n);
+                node = node.Next;
             }
         }
 
@@ -283,29 +301,29 @@ namespace Assignment03
                 return;
             }
 
-            Dictionary<int, int> dict = new Dictionary<int, int>();
+            Dictionary<int, int> dict = new();
 
-            foreach (var n in numbers)
+            foreach (int num in numbers)
             {
-                if (dict.ContainsKey(n))
-                    dict[n]++;
+                if (dict.ContainsKey(num))
+                    dict[num]++;
                 else
-                    dict[n] = 1;
+                    dict[num] = 1;
             }
 
-            int maxKey = numbers[0];
-            int maxCount = dict[maxKey];
+            int topNumber = numbers[0];
+            int maxCount = dict[topNumber];
 
-            foreach (var n in numbers)
+            foreach (var kvp in dict)
             {
-                if (dict[n] > maxCount)
+                if (kvp.Value > maxCount)
                 {
-                    maxCount = dict[n];
-                    maxKey = n;
+                    topNumber = kvp.Key;
+                    maxCount = kvp.Value;
                 }
             }
 
-            Debug.Log($"{maxKey} count: {maxCount}");
+            Debug.Log($"{topNumber} count: {maxCount}");
         }
 
         public void AS09_PlayerInventory(Dictionary<string, int> inventory, string itemName, int quantity)
@@ -317,15 +335,14 @@ namespace Assignment03
             }
 
             if (inventory.ContainsKey(itemName))
-            {
                 inventory[itemName] += quantity;
-            }
             else
-            {
                 inventory[itemName] = quantity;
-            }
 
-            Debug.Log($"Item: {itemName}, Quantity: {inventory[itemName]}");
+            foreach (var kvp in inventory)
+            {
+                Debug.Log($"{kvp.Key}: {kvp.Value}");
+            }
         }
 
         #endregion
@@ -343,54 +360,10 @@ namespace Assignment03
             while (eventQueue.Count > 0)
             {
                 GameEvent currentEvent = eventQueue.First.Value;
-                string eventText = "";
-                string eventType = "";
-
-                var fields = currentEvent.GetType().GetFields();
-                foreach (var field in fields)
-                {
-                    if (field.FieldType == typeof(string))
-                    {
-                        string value = field.GetValue(currentEvent) as string;
-                        if (string.IsNullOrEmpty(value)) continue;
-
-                        if (field.Name.ToLower().Contains("type"))
-                            eventType = value;
-                        else if (string.IsNullOrEmpty(eventText))
-                            eventText = value;
-                    }
-                }
-
-                var properties = currentEvent.GetType().GetProperties();
-                foreach (var property in properties)
-                {
-                    if (property.PropertyType == typeof(string))
-                    {
-                        string value = property.GetValue(currentEvent) as string;
-                        if (string.IsNullOrEmpty(value)) continue;
-
-                        if (property.Name.ToLower().Contains("type") && string.IsNullOrEmpty(eventType))
-                            eventType = value;
-                        else if (string.IsNullOrEmpty(eventText))
-                            eventText = value;
-                    }
-                }
-
-                Debug.Log($"Processing event: {eventText}");
                 eventQueue.RemoveFirst();
-                Debug.Log($"Remaining events in queue: {eventQueue.Count}");
 
-                if (eventQueue.Count > 0)
-                {
-                    if (eventType == "enemy")
-                        Debug.Log($"Enemy event processed - {eventText}");
-                    else if (eventType == "powerup")
-                        Debug.Log($"Power-up event processed - {eventText}");
-                    else if (eventType == "level")
-                        Debug.Log($"Level event processed - {eventText}");
-                    else if (eventType == "achievement")
-                        Debug.Log($"Achievement unlocked - {eventText}");
-                }
+                Debug.Log("Processing event: " + currentEvent.ToString());
+                Debug.Log("Remaining events in queue: " + eventQueue.Count);
             }
         }
 
@@ -402,10 +375,10 @@ namespace Assignment03
             }
             else
             {
-                playerStats[statName] = value;
+                playerStats.Add(statName, value);
             }
 
-            Debug.Log($"{statName}:{playerStats[statName]}");
+            Debug.Log(statName + " = " + playerStats[statName]);
         }
 
         #endregion
